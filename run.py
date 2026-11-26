@@ -1,5 +1,19 @@
 import sys
-from parser import parse
 
-inputs, nodes, arrival, root = parse(sys.argv[2])
-print(inputs, nodes, root)
+from parser import parse
+from mapper import map_area
+
+
+def main():
+    sys.setrecursionlimit(100000)    # deep trees need deep recursion
+    command, path = sys.argv[1], sys.argv[2]
+    inputs, nodes, arrival, root = parse(path)
+
+    if command == "map":
+        print(map_area(nodes, root))
+    else:
+        sys.exit("unknown command: " + command)
+
+
+if __name__ == "__main__":
+    main()
