@@ -2,6 +2,7 @@ import sys
 
 from parser import parse
 from mapper import map_area
+from timing import map_delay
 
 
 def main():
@@ -11,6 +12,8 @@ def main():
 
     if command == "map":
         print(map_area(nodes, root))
+    elif command == "delay":
+        print(map_delay(nodes, root, arrival))
     else:
         sys.exit("unknown command: " + command)
 
