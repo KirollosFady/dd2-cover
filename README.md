@@ -27,6 +27,8 @@ Requires Python 3.10 or later. Standard library only, nothing to install.
 
 ```
 python run.py map FILE
+python run.py delay FILE
+python run.py draw FILE MAPPING > picture.svg
 ```
 
 Example input (`nand2.txt`):
@@ -72,6 +74,6 @@ node at the top of that cell, with the lines sorted.
 ## Status
 
 - [x] Area mode (`map`): all core cases pass
-- [ ] Timing mode (`delay`): minimum delay, then area recovery
-- [ ] Visualization (`draw`): SVG of the tree with the chosen cells
+- [x] Timing mode (`delay`): minimum delay, then area recovery
+- [x] Visualization (`draw`): SVG of the tree with the chosen cells
 - [ ] Alternatives study (`experiments/`)
