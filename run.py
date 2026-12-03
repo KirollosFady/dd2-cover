@@ -3,6 +3,7 @@ import sys
 from parser import parse
 from mapper import map_area
 from timing import map_delay
+from draw import draw
 
 
 def main():
@@ -14,6 +15,8 @@ def main():
         print(map_area(nodes, root))
     elif command == "delay":
         print(map_delay(nodes, root, arrival))
+    elif command == "draw":
+        print(draw(nodes, root, sys.argv[3]))
     else:
         sys.exit("unknown command: " + command)
 
