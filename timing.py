@@ -1,6 +1,7 @@
 from library import LIBRARY
 from matcher import match
 
+PARETO = True        # keep only arrival times that make the cover cheaper (set False to keep all)
 
 def best_by(table, m):
     """Cheapest entry of `table` whose arrival is no later than m (None if none)."""
@@ -36,13 +37,14 @@ def cover_table(signal, nodes, arrival, memo):
                 cand = (total, signature, lines)
                 if t not in exact or cand[:2] < exact[t][:2]:
                     exact[t] = cand
-
     # "exactly at t" -> "no later than t": carry the best one forward in time
     table, best = {}, None
     for t in sorted(exact):
         if best is None or exact[t][:2] < best[:2]:
             best = exact[t]
-        table[t] = best
+            table[t] = best              # a later time is only worth keeping if it is cheaper
+        elif not PARETO:
+            table[t] = best
 
     memo[signal] = table
     return table
