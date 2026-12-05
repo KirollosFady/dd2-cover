@@ -1,0 +1,8 @@
+# AOI21 whose INV(AND2) branch is the FIRST input of the top AND2.
+# Matching AND2 inputs in only one order misses AOI21.
+.inputs a b c
+.node n1 AND2 b c
+.node n2 INV n1
+.node n3 INV a
+.node n4 AND2 n2 n3
+.root n4
